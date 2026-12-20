@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Denah Digital K3</title>
+<title>Denah Digital K3 Kampus</title>
 
 <style>
 * {
@@ -19,11 +18,10 @@ body {
     color: #1e293b;
 }
 
-/* HEADER */
 header {
     background: #12345a;
     color: white;
-    padding: 22px 7%;
+    padding: 25px 7%;
 }
 
 header h2 {
@@ -31,16 +29,15 @@ header h2 {
 }
 
 header p {
+    margin-top: 7px;
+    color: #cbdcf0;
     font-size: 13px;
-    margin-top: 6px;
-    color: #dbeafe;
 }
 
-/* KONTEN */
 .container {
     max-width: 1100px;
     margin: 35px auto;
-    padding: 0 20px;
+    padding: 0 18px;
 }
 
 .intro {
@@ -48,8 +45,8 @@ header p {
 }
 
 .intro h1 {
-    font-size: 28px;
-    margin-bottom: 10px;
+    font-size: 27px;
+    margin-bottom: 12px;
 }
 
 .intro p {
@@ -57,94 +54,130 @@ header p {
     line-height: 1.7;
 }
 
-/* INFORMASI GEDUNG */
-.info {
+.buildings {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-bottom: 22px;
+    margin-bottom: 25px;
 }
 
-.info div {
+.building {
     background: white;
-    padding: 13px 18px;
-    border-radius: 9px;
     border: 1px solid #e2e8f0;
-    font-size: 14px;
+    border-radius: 9px;
+    padding: 15px 20px;
+    flex: 1;
+    min-width: 120px;
 }
 
-/* PDF */
-.pdf-card {
+.building strong {
+    color: #12345a;
+}
+
+.building p {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.viewer {
     background: white;
     border-radius: 12px;
     overflow: hidden;
     border: 1px solid #e2e8f0;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
 
-.pdf-header {
-    padding: 18px 22px;
+.viewer-header {
+    padding: 18px;
+    border-bottom: 1px solid #e2e8f0;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
     flex-wrap: wrap;
-    border-bottom: 1px solid #e2e8f0;
+    gap: 12px;
 }
 
-.pdf-header h3 {
+.viewer-header h3 {
     font-size: 16px;
 }
 
-.btn {
+.controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+button, .download {
+    border: none;
+    padding: 10px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+button {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.download {
     background: #2563eb;
     color: white;
-    text-decoration: none;
-    padding: 10px 16px;
-    border-radius: 7px;
-    font-size: 13px;
 }
 
-.btn:hover {
-    background: #1d4ed8;
+#pages {
+    padding: 15px;
+    background: #e9eef5;
 }
 
-iframe {
+.page {
     width: 100%;
-    height: 750px;
-    border: none;
-    display: block;
+    max-width: 900px;
+    margin: 0 auto 18px;
+    background: white;
+    box-shadow: 0 3px 12px rgba(0,0,0,.12);
 }
 
-/* FOOTER */
+.page canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.loading {
+    text-align: center;
+    padding: 35px;
+    color: #64748b;
+}
+
 footer {
     text-align: center;
     padding: 25px 15px;
-    color: #64748b;
     font-size: 13px;
+    color: #64748b;
 }
 
-@media (max-width: 600px) {
+@media(max-width:600px) {
     header {
-        padding: 20px;
+        padding: 22px 18px;
     }
 
     .container {
         margin: 25px auto;
-        padding: 0 12px;
+        padding: 0 10px;
     }
 
     .intro h1 {
         font-size: 23px;
     }
 
-    iframe {
-        height: 600px;
+    #pages {
+        padding: 7px;
     }
 
-    .pdf-header {
-        align-items: flex-start;
-        flex-direction: column;
+    .page {
+        margin-bottom: 10px;
     }
 }
 </style>
@@ -153,54 +186,164 @@ footer {
 <body>
 
 <header>
-    <h2> K3 & LINGKUNGAN </h2>
+    <h2>K3 & LINGKUNGAN</h2>
     <p>Sistem Informasi Denah Keselamatan Gedung Kampus</p>
 </header>
 
-<div class="container">
+<main class="container">
 
     <section class="intro">
         <h1>Denah Digital Keselamatan Gedung</h1>
         <p>
-            Website ini menyediakan informasi mengenai lokasi
-            Alat Pemadam Api Ringan (APAR) dan tangga darurat
-            sebagai sarana pendukung keselamatan dan kesiapsiagaan
-            dalam menghadapi keadaan darurat di lingkungan kampus.
+            Website ini menyediakan informasi visual mengenai
+            lokasi Alat Pemadam Api Ringan (APAR) dan tangga
+            darurat sebagai sarana pendukung keselamatan dan
+            kesiapsiagaan keadaan darurat di lingkungan kampus.
         </p>
     </section>
 
-    <section class="info">
-        <div>Gedung B dan C</div>
-        <div>Gedung D</div>
-        <div>Gedung F</div>
-    </section>
-
-    <section class="pdf-card">
-
-        <div class="pdf-header">
-            <h3>Denah Lokasi APAR dan Tangga Darurat</h3>
-
-            <a href="Denah.pdf"
-               target="_blank"
-               class="btn">
-               Buka PDF
-            </a>
+    <section class="buildings">
+        <div class="building">
+            <strong>Gedung B & C</strong>
+            <p>Denah keselamatan</p>
         </div>
 
-        <iframe
-            src="Denah.pdf"
-            title="Denah Keselamatan Gedung">
-        </iframe>
+        <div class="building">
+            <strong>Gedung D</strong>
+            <p>Denah keselamatan</p>
+        </div>
+
+        <div class="building">
+            <strong>Gedung F</strong>
+            <p>Denah keselamatan</p>
+        </div>
+    </section>
+
+    <section class="viewer">
+
+        <div class="viewer-header">
+            <h3>Denah Lokasi APAR dan Tangga Darurat</h3>
+
+            <div class="controls">
+                <button onclick="zoom(-0.1)">− Zoom</button>
+                <button onclick="zoom(0.1)">+ Zoom</button>
+                <a class="download" href="./Denah.pdf" download>
+                    Unduh PDF
+                </a>
+            </div>
+        </div>
+
+        <div id="pages">
+            <div class="loading" id="loading">
+                Memuat 24 halaman denah...
+            </div>
+        </div>
 
     </section>
 
-</div>
+</main>
 
 <footer>
     Proyek Mata Kuliah K3 dan Lingkungan
     <br>
     Sistem Informasi Denah Digital Kampus
 </footer>
+
+<script type="module">
+import * as pdfjsLib from
+'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs';
+
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs';
+
+const container = document.getElementById('pages');
+const loading = document.getElementById('loading');
+
+let pdf;
+let zoomLevel = 1;
+
+async function loadPDF() {
+    try {
+        pdf = await pdfjsLib.getDocument('./Denah.pdf').promise;
+
+        loading.remove();
+
+        for (let i = 1; i <= pdf.numPages; i++) {
+            const pageDiv = document.createElement('div');
+            pageDiv.className = 'page';
+            pageDiv.id = 'page-' + i;
+
+            const canvas = document.createElement('canvas');
+            pageDiv.appendChild(canvas);
+            container.appendChild(pageDiv);
+
+            renderPage(i, canvas);
+        }
+
+    } catch (error) {
+        loading.textContent =
+        'Gagal memuat denah. Silakan periksa file Denah.pdf.';
+        console.error(error);
+    }
+}
+
+async function renderPage(number, canvas) {
+    const page = await pdf.getPage(number);
+    const baseViewport = page.getViewport({scale: 1});
+
+    const availableWidth = Math.min(
+        container.clientWidth - 14,
+        900
+    );
+
+    const scale = (availableWidth / baseViewport.width) * zoomLevel;
+    const viewport = page.getViewport({scale});
+
+    const context = canvas.getContext('2d');
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = viewport.width * ratio;
+    canvas.height = viewport.height * ratio;
+    canvas.style.width = viewport.width + 'px';
+    canvas.style.height = viewport.height + 'px';
+
+    await page.render({
+        canvasContext: context,
+        viewport: viewport,
+        transform: [ratio, 0, 0, ratio, 0, 0]
+    }).promise;
+}
+
+window.zoom = async function(amount) {
+    if (!pdf) return;
+
+    zoomLevel = Math.max(0.5, Math.min(2, zoomLevel + amount));
+
+    const canvases = document.querySelectorAll('.page canvas');
+
+    for (let i = 0; i < canvases.length; i++) {
+        await renderPage(i + 1, canvases[i]);
+    }
+};
+
+let resizeTimer;
+
+window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+
+    resizeTimer = setTimeout(async () => {
+        if (!pdf) return;
+
+        const canvases = document.querySelectorAll('.page canvas');
+
+        for (let i = 0; i < canvases.length; i++) {
+            await renderPage(i + 1, canvases[i]);
+        }
+    }, 300);
+});
+
+loadPDF();
+</script>
 
 </body>
 </html>
