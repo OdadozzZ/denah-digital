@@ -261,6 +261,8 @@ const loading = document.getElementById('loading');
 
 let pdf;
 let zoomLevel = 1;
+let renderQueue = [];
+let rendering = false;
 
 async function loadPDF() {
     try {
@@ -276,53 +278,114 @@ async function loadPDF() {
             const canvas = document.createElement('canvas');
             pageDiv.appendChild(canvas);
             container.appendChild(pageDiv);
-
-            renderPage(i, canvas);
         }
+
+        // Prioritaskan halaman pertama
+        queuePage(1);
+
+        // Amati halaman yang mendekati layar
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const number = Number(
+                        entry.target.id.replace('page-', '')
+                    );
+
+                    queuePage(number);
+                }
+            });
+        }, {
+            rootMargin: '500px 0px'
+        });
+
+        document.querySelectorAll('.page').forEach(page => {
+            observer.observe(page);
+        });
 
     } catch (error) {
         loading.textContent =
-        'Gagal memuat denah. Silakan periksa file Denah.pdf.';
+            'Gagal memuat Denah.pdf. Periksa file PDF dan koneksi internet.';
         console.error(error);
     }
 }
 
-async function renderPage(number, canvas) {
-    const page = await pdf.getPage(number);
-    const baseViewport = page.getViewport({scale: 1});
+function queuePage(number) {
+    if (!renderQueue.includes(number)) {
+        renderQueue.push(number);
+        processQueue();
+    }
+}
 
-    const availableWidth = Math.min(
-        container.clientWidth - 14,
-        900
+async function processQueue() {
+    if (rendering || !pdf) return;
+
+    rendering = true;
+
+    while (renderQueue.length > 0) {
+        const number = renderQueue.shift();
+        await renderPage(number);
+    }
+
+    rendering = false;
+}
+
+async function renderPage(number) {
+    const canvas = document.querySelector(
+        '#page-' + number + ' canvas'
     );
 
-    const scale = (availableWidth / baseViewport.width) * zoomLevel;
-    const viewport = page.getViewport({scale});
+    if (!canvas) return;
 
-    const context = canvas.getContext('2d');
-    const ratio = window.devicePixelRatio || 1;
+    try {
+        const page = await pdf.getPage(number);
+        const base = page.getViewport({ scale: 1 });
 
-    canvas.width = viewport.width * ratio;
-    canvas.height = viewport.height * ratio;
-    canvas.style.width = viewport.width + 'px';
-    canvas.style.height = viewport.height + 'px';
+        const width = Math.min(
+            container.clientWidth - 14,
+            900
+        );
 
-    await page.render({
-        canvasContext: context,
-        viewport: viewport,
-        transform: [ratio, 0, 0, ratio, 0, 0]
-    }).promise;
+        const scale = (width / base.width) * zoomLevel;
+        const viewport = page.getViewport({ scale });
+
+        const ratio = Math.min(
+            window.devicePixelRatio || 1,
+            1.5
+        );
+
+        canvas.width = Math.floor(viewport.width * ratio);
+        canvas.height = Math.floor(viewport.height * ratio);
+        canvas.style.width = viewport.width + 'px';
+        canvas.style.height = viewport.height + 'px';
+
+        await page.render({
+            canvasContext: canvas.getContext('2d'),
+            viewport: viewport,
+            transform: [ratio, 0, 0, ratio, 0, 0]
+        }).promise;
+
+    } catch (error) {
+        console.error('Halaman ' + number, error);
+    }
 }
 
 window.zoom = async function(amount) {
     if (!pdf) return;
 
-    zoomLevel = Math.max(0.5, Math.min(2, zoomLevel + amount));
+    zoomLevel = Math.max(
+        0.5,
+        Math.min(2, zoomLevel + amount)
+    );
 
-    const canvases = document.querySelectorAll('.page canvas');
+    const pages = document.querySelectorAll('.page');
 
-    for (let i = 0; i < canvases.length; i++) {
-        await renderPage(i + 1, canvases[i]);
+    for (let i = 0; i < pages.length; i++) {
+        const number = i + 1;
+        const canvas = pages[i].querySelector('canvas');
+
+        if (canvas.width > 0) {
+            await renderPage(number);
+        }
     }
 };
 
@@ -331,15 +394,17 @@ let resizeTimer;
 window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
 
-    resizeTimer = setTimeout(async () => {
+    resizeTimer = setTimeout(() => {
         if (!pdf) return;
 
-        const canvases = document.querySelectorAll('.page canvas');
-
-        for (let i = 0; i < canvases.length; i++) {
-            await renderPage(i + 1, canvases[i]);
-        }
-    }, 300);
+        document.querySelectorAll('.page canvas').forEach(
+            (canvas, index) => {
+                if (canvas.width > 0) {
+                    queuePage(index + 1);
+                }
+            }
+        );
+    }, 400);
 });
 
 loadPDF();
